@@ -1,0 +1,123 @@
+:root {
+  --bg: #fbf6ef;
+  --card: #ffffff;
+  --ink: #2f2a26;
+  --muted: #8a8079;
+  --cat: #f5a04a;
+  --dog: #5b8def;
+  --accent: var(--cat);
+  --ring: rgba(0, 0, 0, .08);
+  --shadow: 0 10px 30px rgba(60, 40, 20, .10);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: "Nunito", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.app {
+  width: 100%;
+  max-width: 440px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+.subtitle {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.filter {
+  display: flex;
+  gap: 6px;
+  background: #efe7dd;
+  padding: 5px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+
+.filter button {
+  flex: 1;
+  border: 0;
+  padding: 10px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.filter button.active {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .06);
+}
+
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 1px solid var(--ring);
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  background: #efe7dd;
+}
+
+.fact {
+  padding: 20px 22px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+}
+
+.fact.loading { color: var(--muted); }
+
+.refresh {
+  margin-top: 16px;
+  width: 100%;
+  border: 0;
+  padding: 14px;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--accent);
+  cursor: pointer;
+  transition: transform .1s ease, filter .2s ease, background .25s ease;
+}
+
+.refresh:hover { filter: brightness(1.05); }
+.refresh:active { transform: scale(.98); }
+.refresh:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+.refresh:disabled { opacity: .6; cursor: wait; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

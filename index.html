@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Факти про тварин</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>Факти про тварин 🐾</h1>
+    <p class="subtitle">Обери тварину й тицяй кнопку — отримаєш випадковий факт.</p>
+
+    <div class="filter">
+      <button id="catBtn" class="active" data-animal="cat">🐱 Коти</button>
+      <button id="dogBtn" data-animal="dog">🐶 Собаки</button>
+    </div>
+
+    <div class="card">
+      <img id="photo" class="photo" alt="Фото тварини" />
+      <p id="fact" class="fact loading">Завантаження…</p>
+    </div>
+
+    <button id="refresh" class="refresh">Новий факт</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
